@@ -1,1 +1,1 @@
-console.log('Webpack project is running!');
+import './assets/css/index.css';
