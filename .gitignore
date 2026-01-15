@@ -28,4 +28,4 @@ lerna-debug.log*
 
 # Images
 portfolio*.png
-.vercel
+*portrait*

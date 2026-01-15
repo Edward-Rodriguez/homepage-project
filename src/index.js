@@ -1,15 +1,37 @@
 import './assets/css/index.css';
-import StockPortrait from './assets/images/stock-portrait2.jpg';
 
 (() => {
-  const baseUrl = 'https://res.cloudinary.com/do89l9smc/image/upload/';
+  const baseUrl = 'https://res.cloudinary.com/do89l9smc/image/upload';
 
-  const headerPortraitImageUrl = `${baseUrl}v1768433791/stock-portrait_e5tb3x.jpg`;
+  const headerPortraitImageUrl = `v1768512390/stock-portrait3_xxvsnm.jpg`;
 
-  const footerPortraitImageUrl = `${baseUrl}v1768434280/stock-portrait3_f2achq.jpg`;
+  const footerPortraitImageUrl = `v1768434280/stock-portrait3_f2achq.jpg`;
 
   const headerImage = document.getElementById('header-portrait');
-  headerImage.setAttribute('src', portraitImageUrl);
+  const imageParams = 'f_auto,q_auto';
 
-  headerImage.setAttribute('srcset', '');
+  const widths = {
+    w1: 150,
+    w2: 200,
+    w3: 250,
+    w4: 300,
+  };
+  headerImage.src = `${baseUrl}/${imageParams},w_${widths.w2}/${headerPortraitImageUrl} ${widths.w2}w,`;
+
+  headerImage.srcset = `
+  ${baseUrl}/${imageParams},w_${widths.w1}/${headerPortraitImageUrl} ${widths.w1}w,
+  ${baseUrl}/${imageParams},w_${widths.w2}/${headerPortraitImageUrl} ${widths.w2}w,
+  ${baseUrl}/${imageParams},w_${widths.w3}/${headerPortraitImageUrl} ${widths.w3}w,
+  ${baseUrl}/${imageParams},w_${widths.w4}/${headerPortraitImageUrl} ${widths.w4}w
+  `;
+
+  headerImage.sizes = `
+  (max-width: 500px) ${widths.w1}px,
+   (max-width: 800px) ${widths.w2}px,
+   (max-width: 1024px) ${widths.w3}px,
+   ${widths.w4}px`;
+
+  headerImage.alt = 'Man sitting on desk with laptop';
 })();
+
+// https://res.cloudinary.com/do89l9smc/image/upload/v1768512390/stock-portrait3_xxvsnm.jpg
