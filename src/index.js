@@ -11,10 +11,10 @@ import './assets/css/index.css';
   const imageParams = 'f_auto,q_auto';
 
   const widths = {
-    w1: 150,
-    w2: 200,
-    w3: 250,
-    w4: 300,
+    w1: 350,
+    w2: 400,
+    w3: 450,
+    w4: 500,
   };
   headerImage.src = `${baseUrl}/${imageParams},w_${widths.w2}/${headerPortraitImageUrl} ${widths.w2}w,`;
 

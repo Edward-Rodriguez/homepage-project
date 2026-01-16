@@ -18,3 +18,69 @@ body {
   margin: 0;
   padding: 0;
 }
+
+body,
+header {
+  display: grid;
+  grid-template-rows: 1fr min-content 1fr;
+  gap: 10px;
+  justify-items: center;
+}
+
+body {
+  padding: 10px;
+  background: linear-gradient(150deg, rgb(72, 171, 213) 30%, #ffffff 30%);
+  background-repeat: no-repeat;
+}
+
+.image-container {
+  position: relative;
+}
+
+#header-portrait {
+  object-fit: contain;
+}
+
+#portrait-caption {
+  font-family: 'Playfair Display', serif;
+  padding: 0px 10px;
+  font-size: 84px;
+  font-weight: 500;
+  position: absolute;
+  bottom: 0%;
+  left: 0%;
+  color: rgb(255, 255, 255);
+  text-shadow: 2px 2px 4px #2b2b2b;
+}
+
+.about-me {
+  display: grid;
+  grid-template-rows: repeat(3, min-content);
+  justify-items: center;
+}
+
+.about-me > h2 {
+  font-family: 'Playfair Display', serif;
+  padding: 0px 10px;
+  font-size: 48px;
+  font-weight: 500;
+}
+
+.description {
+  font-family: 'Roboto', serif;
+  padding: 10px;
+  font-size: 24px;
+  color: rgb(62, 62, 62);
+}
+
+.social-links img {
+  width: 28px;
+}
+
+.social-links {
+  min-height: 28px;
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+  gap: 20px;
+}
