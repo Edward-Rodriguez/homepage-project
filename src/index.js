@@ -2,36 +2,49 @@ import './assets/css/index.css';
 
 (() => {
   const baseUrl = 'https://res.cloudinary.com/do89l9smc/image/upload';
-
   const headerPortraitImageUrl = `v1768512390/stock-portrait3_xxvsnm.jpg`;
-
-  const footerPortraitImageUrl = `v1768434280/stock-portrait3_f2achq.jpg`;
-
+  // const footerPortraitImageUrl = `v1768434280/stock-portrait3_f2achq.jpg`;
   const headerImage = document.getElementById('header-portrait');
-  const imageParams = 'f_auto,q_auto';
+  const headerImageWidths = [350, 400, 450, 500];
+  const headerImageSizes = `
+  (max-width: 500px) ${headerImageWidths[0]}px,
+  (max-width: 800px) ${headerImageWidths[1]}px,
+  (max-width: 1024px) ${headerImageWidths[2]}px,
+${headerImageWidths[3]}px`;
 
-  const widths = {
-    w1: 350,
-    w2: 400,
-    w3: 450,
-    w4: 500,
-  };
-  headerImage.src = `${baseUrl}/${imageParams},w_${widths.w2}/${headerPortraitImageUrl} ${widths.w2}w,`;
+  populateImgSrcSet({
+    imageElement: headerImage,
+    imageId: headerPortraitImageUrl,
+    imageWidths: headerImageWidths,
+    sizes: headerImageSizes,
+    alt: 'Man sitting on desk with laptop',
+  });
 
-  headerImage.srcset = `
-  ${baseUrl}/${imageParams},w_${widths.w1}/${headerPortraitImageUrl} ${widths.w1}w,
-  ${baseUrl}/${imageParams},w_${widths.w2}/${headerPortraitImageUrl} ${widths.w2}w,
-  ${baseUrl}/${imageParams},w_${widths.w3}/${headerPortraitImageUrl} ${widths.w3}w,
-  ${baseUrl}/${imageParams},w_${widths.w4}/${headerPortraitImageUrl} ${widths.w4}w
-  `;
+  populateImgSrcSet({
+    imageElement: document.getElementById('battleship'),
+    imageId: 'v1768944826/battleship-sc_vfl5tn.png',
+    imageParams: 'c_fill,f_auto,q_auto',
+    imageWidths: [350, 700],
+    sizes: `(max-width: 500px) 350px, 840px`,
+    alt: 'battleship gameboard',
+  });
 
-  headerImage.sizes = `
-  (max-width: 500px) ${widths.w1}px,
-   (max-width: 800px) ${widths.w2}px,
-   (max-width: 1024px) ${widths.w3}px,
-   ${widths.w4}px`;
-
-  headerImage.alt = 'Man sitting on desk with laptop';
+  // populate all attributes of the given img element
+  function populateImgSrcSet({
+    imageElement,
+    imageId,
+    imageParams = 'f_auto,q_auto',
+    imageWidths,
+    sizes,
+    alt,
+  }) {
+    imageElement.src = `${baseUrl}/${imageParams},w_${imageWidths[0]}/${imageId} ${imageWidths[0]}w,`;
+    imageWidths.forEach((width) => {
+      imageElement.srcset += `${baseUrl}/${imageParams},w_${width}/${imageId} ${width}w,`;
+    });
+    imageElement.sizes = sizes;
+    imageElement.alt = alt;
+  }
 })();
 
-// https://res.cloudinary.com/do89l9smc/image/upload/v1768512390/stock-portrait3_xxvsnm.jpg
+// https://res.cloudinary.com/do89l9smc/image/upload/v1768944826/battleship-sc_vfl5tn.png
