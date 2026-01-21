@@ -68,7 +68,7 @@ body {
 main {
   display: grid;
   justify-items: center;
-  gap: 20px;
+  gap: 50px;
 }
 
 .about-me > h2,
@@ -105,7 +105,7 @@ main > h2 {
   width: auto;
 }
 
-#battleship {
+.project-screenshot {
   width: 100%;
   height: auto;
   object-fit: cover;

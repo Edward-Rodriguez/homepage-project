@@ -2,8 +2,6 @@ import './assets/css/index.css';
 
 (() => {
   const baseUrl = 'https://res.cloudinary.com/do89l9smc/image/upload';
-  const headerPortraitImageUrl = `v1768512390/stock-portrait3_xxvsnm.jpg`;
-  // const footerPortraitImageUrl = `v1768434280/stock-portrait3_f2achq.jpg`;
   const headerImage = document.getElementById('header-portrait');
   const headerImageWidths = [350, 400, 450, 500];
   const headerImageSizes = `
@@ -12,21 +10,50 @@ import './assets/css/index.css';
   (max-width: 1024px) ${headerImageWidths[2]}px,
 ${headerImageWidths[3]}px`;
 
+  const imageData = {
+    header: {
+      id: 'v1768512390/stock-portrait3_xxvsnm.jpg',
+      alt: 'Man sitting on desk with laptop',
+    },
+    battleship: {
+      id: 'v1768944826/battleship-sc_vfl5tn.png',
+      alt: 'battleship gameboard',
+    },
+    todoapp: {
+      id: 'v1769037936/todoapp_kkl3r2.png',
+      alt: 'todo app screenshot',
+    },
+    footer: { id: 'v1768434280/stock-portrait3_f2achq.jpg', alt: '' },
+  };
+
   populateImgSrcSet({
     imageElement: headerImage,
-    imageId: headerPortraitImageUrl,
+    imageId: imageData.header.id,
     imageWidths: headerImageWidths,
     sizes: headerImageSizes,
-    alt: 'Man sitting on desk with laptop',
+    alt: imageData.header.alt,
   });
+
+  const projectTileWidths = [350, 700];
+  const projectTileParams = 'c_fill,g_auto,f_auto,q_auto';
+  const projectTileSizes = `(max-width: 500px) 350px, 840px`;
 
   populateImgSrcSet({
     imageElement: document.getElementById('battleship'),
-    imageId: 'v1768944826/battleship-sc_vfl5tn.png',
-    imageParams: 'c_fill,g_auto,f_auto,q_auto',
+    imageId: imageData.battleship.id,
+    imageParams: projectTileParams,
+    imageWidths: projectTileWidths,
+    sizes: projectTileSizes,
+    alt: imageData.battleship.alt,
+  });
+
+  populateImgSrcSet({
+    imageElement: document.getElementById('todoapp'),
+    imageId: imageData.todoapp.id,
+    imageParams: projectTileParams,
     imageWidths: [350, 700],
-    sizes: `(max-width: 500px) 350px, 840px`,
-    alt: 'battleship gameboard',
+    sizes: projectTileSizes,
+    alt: imageData.todoapp.alt,
   });
 
   // populate all attributes of the given img element
@@ -53,4 +80,4 @@ ${headerImageWidths[3]}px`;
   }
 })();
 
-// https://res.cloudinary.com/do89l9smc/image/upload/v1768944826/battleship-sc_vfl5tn.png
+// https://res.cloudinary.com/do89l9smc/image/upload/v1769037936/todoapp_kkl3r2.png
