@@ -19,10 +19,16 @@ body {
   padding: 0;
 }
 
-body,
+body {
+  display: grid;
+  grid-template-rows: repeat(3, min-content);
+  justify-items: center;
+  gap: 50px;
+}
+
 header {
   display: grid;
-  grid-template-rows: 1fr min-content 1fr;
+  grid-template-rows: 1fr min-content;
   gap: 10px;
   justify-items: center;
 }
@@ -59,7 +65,14 @@ body {
   justify-items: center;
 }
 
-.about-me > h2 {
+main {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+}
+
+.about-me > h2,
+main > h2 {
   font-family: 'Playfair Display', serif;
   padding: 0px 10px;
   font-size: 48px;
@@ -73,14 +86,60 @@ body {
   color: rgb(62, 62, 62);
 }
 
-.social-links img {
-  width: 28px;
-}
-
 .social-links {
-  min-height: 28px;
   display: flex;
   justify-content: center;
-  padding: 10px;
+  align-items: center;
   gap: 20px;
+}
+
+.social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+}
+
+.social-links a > img {
+  height: 100%;
+  width: auto;
+}
+
+.project-tile {
+  max-width: 400px;
+}
+
+#battleship {
+  max-width: 100%;
+  height: auto;
+}
+
+.project-tile {
+  display: grid;
+  grid-template-rows: repeat(2, min-content) 1fr;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: rgba(0, 0, 0, 0.15) 2.4px 2.4px 3.2px;
+}
+
+.project-header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 28px;
+}
+
+.project-header-container > h3 {
+  font-family: 'Playfair Display', serif;
+  padding: 0px 10px;
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.project-description {
+  font-family: 'Roboto', serif;
+  padding: 10px;
+  font-size: 18px;
+  color: rgb(62, 62, 62);
+  padding: 0 20px 20px 20px;
 }

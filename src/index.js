@@ -23,7 +23,7 @@ ${headerImageWidths[3]}px`;
   populateImgSrcSet({
     imageElement: document.getElementById('battleship'),
     imageId: 'v1768944826/battleship-sc_vfl5tn.png',
-    imageParams: 'c_fill,f_auto,q_auto',
+    imageParams: 'c_fill,g_auto,f_auto,q_auto',
     imageWidths: [350, 700],
     sizes: `(max-width: 500px) 350px, 840px`,
     alt: 'battleship gameboard',
