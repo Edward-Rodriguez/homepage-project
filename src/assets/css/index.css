@@ -105,16 +105,14 @@ main > h2 {
   width: auto;
 }
 
+#battleship {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
 .project-tile {
   max-width: 400px;
-}
-
-#battleship {
-  max-width: 100%;
-  height: auto;
-}
-
-.project-tile {
   display: grid;
   grid-template-rows: repeat(2, min-content) 1fr;
   justify-content: center;

@@ -38,6 +38,12 @@ ${headerImageWidths[3]}px`;
     sizes,
     alt,
   }) {
+    const { clientWidth, clientHeight } = imageElement.parentElement;
+    console.log(clientWidth, clientHeight);
+    console.log(imageElement.parentElement);
+
+    console.log(imageElement);
+
     imageElement.src = `${baseUrl}/${imageParams},w_${imageWidths[0]}/${imageId} ${imageWidths[0]}w,`;
     imageWidths.forEach((width) => {
       imageElement.srcset += `${baseUrl}/${imageParams},w_${width}/${imageId} ${width}w,`;
