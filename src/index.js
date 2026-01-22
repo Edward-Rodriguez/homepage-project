@@ -1,16 +1,10 @@
 import './assets/css/index.css';
 
 (() => {
-  const baseUrl = 'https://res.cloudinary.com/do89l9smc/image/upload';
-  const headerImage = document.getElementById('header-portrait');
-  const headerImageWidths = [350, 400, 450, 500];
-  const headerImageSizes = `
-  (max-width: 500px) ${headerImageWidths[0]}px,
-  (max-width: 800px) ${headerImageWidths[1]}px,
-  (max-width: 1024px) ${headerImageWidths[2]}px,
-${headerImageWidths[3]}px`;
+  const CLOUDINARY_BASE_URL =
+    'https://res.cloudinary.com/do89l9smc/image/upload';
 
-  const imageData = {
+  const CLOUDINARY_IMAGE_DATA = {
     header: {
       id: 'v1768512390/stock-portrait3_xxvsnm.jpg',
       alt: 'Man sitting on desk with laptop',
@@ -30,43 +24,50 @@ ${headerImageWidths[3]}px`;
     footer: { id: 'v1768434280/stock-portrait3_f2achq.jpg', alt: '' },
   };
 
+  const headerImageWidths = [350, 400, 450, 500];
+  const headerImageSizes = `
+  (max-width: 500px) ${headerImageWidths[0]}px,
+  (max-width: 800px) ${headerImageWidths[1]}px,
+  (max-width: 1024px) ${headerImageWidths[2]}px,
+${headerImageWidths[3]}px`;
+
   populateImgSrcSet({
-    imageElement: headerImage,
-    imageId: imageData.header.id,
+    imageElement: document.getElementById('header-portrait'),
+    imageId: CLOUDINARY_IMAGE_DATA.header.id,
     imageWidths: headerImageWidths,
     sizes: headerImageSizes,
-    alt: imageData.header.alt,
+    alt: CLOUDINARY_IMAGE_DATA.header.alt,
   });
 
-  const projectTileWidths = [350, 700];
-  const projectTileParams = 'c_fill,g_auto,f_auto,q_auto';
+  const projectTileCloudinaryWidths = [350, 700];
+  const projectTileCloudinaryParams = 'c_fill,g_auto,f_auto,q_auto';
   const projectTileSizes = `(max-width: 500px) 350px, 840px`;
 
   populateImgSrcSet({
     imageElement: document.getElementById('weatherapp'),
-    imageId: imageData.weatherapp.id,
-    imageParams: projectTileParams,
-    imageWidths: projectTileWidths,
+    imageId: CLOUDINARY_IMAGE_DATA.weatherapp.id,
+    imageParams: projectTileCloudinaryParams,
+    imageWidths: projectTileCloudinaryWidths,
     sizes: projectTileSizes,
-    alt: imageData.weatherapp.alt,
+    alt: CLOUDINARY_IMAGE_DATA.weatherapp.alt,
   });
 
   populateImgSrcSet({
     imageElement: document.getElementById('battleship'),
-    imageId: imageData.battleship.id,
-    imageParams: projectTileParams,
-    imageWidths: projectTileWidths,
+    imageId: CLOUDINARY_IMAGE_DATA.battleship.id,
+    imageParams: projectTileCloudinaryParams,
+    imageWidths: projectTileCloudinaryWidths,
     sizes: projectTileSizes,
-    alt: imageData.battleship.alt,
+    alt: CLOUDINARY_IMAGE_DATA.battleship.alt,
   });
 
   populateImgSrcSet({
     imageElement: document.getElementById('todoapp'),
-    imageId: imageData.todoapp.id,
-    imageParams: projectTileParams,
+    imageId: CLOUDINARY_IMAGE_DATA.todoapp.id,
+    imageParams: projectTileCloudinaryParams,
     imageWidths: [350, 700],
     sizes: projectTileSizes,
-    alt: imageData.todoapp.alt,
+    alt: CLOUDINARY_IMAGE_DATA.todoapp.alt,
   });
 
   // populate all attributes of the given img element
@@ -78,19 +79,11 @@ ${headerImageWidths[3]}px`;
     sizes,
     alt,
   }) {
-    const { clientWidth, clientHeight } = imageElement.parentElement;
-    console.log(clientWidth, clientHeight);
-    console.log(imageElement.parentElement);
-
-    console.log(imageElement);
-
-    imageElement.src = `${baseUrl}/${imageParams},w_${imageWidths[0]}/${imageId} ${imageWidths[0]}w,`;
+    imageElement.src = `${CLOUDINARY_BASE_URL}/${imageParams},w_${imageWidths[0]}/${imageId} ${imageWidths[0]}w,`;
     imageWidths.forEach((width) => {
-      imageElement.srcset += `${baseUrl}/${imageParams},w_${width}/${imageId} ${width}w,`;
+      imageElement.srcset += `${CLOUDINARY_BASE_URL}/${imageParams},w_${width}/${imageId} ${width}w,`;
     });
     imageElement.sizes = sizes;
     imageElement.alt = alt;
   }
 })();
-
-// https://res.cloudinary.com/do89l9smc/image/upload/
