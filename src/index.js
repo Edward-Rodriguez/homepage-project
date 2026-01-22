@@ -55,61 +55,22 @@ ${headerImageWidths[3]}px`;
   const projectTileCloudinaryParams = 'c_fill,g_auto,f_auto,q_auto';
   const projectTileSizes = `(max-width: 500px) 350px, 840px`;
 
-  populateImgSrcSet({
-    imageElement: document.getElementById('weatherapp'),
-    imageId: CLOUDINARY_IMAGE_DATA.weatherapp.id,
-    imageParams: projectTileCloudinaryParams,
-    imageWidths: projectTileCloudinaryWidths,
-    sizes: projectTileSizes,
-    alt: CLOUDINARY_IMAGE_DATA.weatherapp.alt,
-  });
+  const cloudImageDataArray = Object.entries(CLOUDINARY_IMAGE_DATA);
+  // iterate through the CLOUDINARY_IMAGE_DATA array that contains each
+  // project name, image id, and alt then populate each img tag
+  // & skip the first and last entries (header and footer)
+  for (let index = 1; index < cloudImageDataArray.length - 1; index++) {
+    populateImgSrcSet({
+      imageElement: document.getElementById(cloudImageDataArray[index][0]),
+      imageId: cloudImageDataArray[index][1].id,
+      imageParams: projectTileCloudinaryParams,
+      imageWidths: projectTileCloudinaryWidths,
+      sizes: projectTileSizes,
+      alt: cloudImageDataArray[index][1].alt,
+    });
+  }
 
-  populateImgSrcSet({
-    imageElement: document.getElementById('battleship'),
-    imageId: CLOUDINARY_IMAGE_DATA.battleship.id,
-    imageParams: projectTileCloudinaryParams,
-    imageWidths: projectTileCloudinaryWidths,
-    sizes: projectTileSizes,
-    alt: CLOUDINARY_IMAGE_DATA.battleship.alt,
-  });
-
-  populateImgSrcSet({
-    imageElement: document.getElementById('todoapp'),
-    imageId: CLOUDINARY_IMAGE_DATA.todoapp.id,
-    imageParams: projectTileCloudinaryParams,
-    imageWidths: projectTileCloudinaryWidths,
-    sizes: projectTileSizes,
-    alt: CLOUDINARY_IMAGE_DATA.todoapp.alt,
-  });
-
-  populateImgSrcSet({
-    imageElement: document.getElementById('dashboard'),
-    imageId: CLOUDINARY_IMAGE_DATA.dashboard.id,
-    imageParams: projectTileCloudinaryParams,
-    imageWidths: projectTileCloudinaryWidths,
-    sizes: projectTileSizes,
-    alt: CLOUDINARY_IMAGE_DATA.dashboard.alt,
-  });
-
-  populateImgSrcSet({
-    imageElement: document.getElementById('restaurant'),
-    imageId: CLOUDINARY_IMAGE_DATA.restaurant.id,
-    imageParams: projectTileCloudinaryParams,
-    imageWidths: projectTileCloudinaryWidths,
-    sizes: projectTileSizes,
-    alt: CLOUDINARY_IMAGE_DATA.restaurant.alt,
-  });
-
-  populateImgSrcSet({
-    imageElement: document.getElementById('tictactoe'),
-    imageId: CLOUDINARY_IMAGE_DATA.tictactoe.id,
-    imageParams: projectTileCloudinaryParams,
-    imageWidths: projectTileCloudinaryWidths,
-    sizes: projectTileSizes,
-    alt: CLOUDINARY_IMAGE_DATA.tictactoe.alt,
-  });
-
-  // populate all attributes of the given img element
+  // populate all attributes including srcset and sizes of the given img element
   function populateImgSrcSet({
     imageElement,
     imageId,
