@@ -23,6 +23,10 @@ ${headerImageWidths[3]}px`;
       id: 'v1769037936/todoapp_kkl3r2.png',
       alt: 'todo app screenshot',
     },
+    weatherapp: {
+      id: 'v1769039988/weatherapp_ep1xzd.png',
+      alt: 'weather app screenshot',
+    },
     footer: { id: 'v1768434280/stock-portrait3_f2achq.jpg', alt: '' },
   };
 
@@ -37,6 +41,15 @@ ${headerImageWidths[3]}px`;
   const projectTileWidths = [350, 700];
   const projectTileParams = 'c_fill,g_auto,f_auto,q_auto';
   const projectTileSizes = `(max-width: 500px) 350px, 840px`;
+
+  populateImgSrcSet({
+    imageElement: document.getElementById('weatherapp'),
+    imageId: imageData.weatherapp.id,
+    imageParams: projectTileParams,
+    imageWidths: projectTileWidths,
+    sizes: projectTileSizes,
+    alt: imageData.weatherapp.alt,
+  });
 
   populateImgSrcSet({
     imageElement: document.getElementById('battleship'),
@@ -80,4 +93,4 @@ ${headerImageWidths[3]}px`;
   }
 })();
 
-// https://res.cloudinary.com/do89l9smc/image/upload/v1769037936/todoapp_kkl3r2.png
+// https://res.cloudinary.com/do89l9smc/image/upload/
