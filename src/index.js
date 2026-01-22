@@ -25,6 +25,10 @@ import './assets/css/index.css';
       id: 'v1769109496/dashboard_cv5htq.png',
       alt: 'pickleball forum dashboard',
     },
+    restaurant: {
+      id: 'v1769110225/restaurant_xgjla5.png',
+      alt: 'homepage of Ice Cream Bliss Ice cream shop with top side view of 5 ice cream in cups',
+    },
     footer: { id: 'v1768434280/stock-portrait3_f2achq.jpg', alt: '' },
   };
 
@@ -81,6 +85,15 @@ ${headerImageWidths[3]}px`;
     imageWidths: projectTileCloudinaryWidths,
     sizes: projectTileSizes,
     alt: CLOUDINARY_IMAGE_DATA.dashboard.alt,
+  });
+
+  populateImgSrcSet({
+    imageElement: document.getElementById('restaurant'),
+    imageId: CLOUDINARY_IMAGE_DATA.restaurant.id,
+    imageParams: projectTileCloudinaryParams,
+    imageWidths: projectTileCloudinaryWidths,
+    sizes: projectTileSizes,
+    alt: CLOUDINARY_IMAGE_DATA.restaurant.alt,
   });
 
   // populate all attributes of the given img element
