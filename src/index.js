@@ -29,6 +29,10 @@ import './assets/css/index.css';
       id: 'v1769110225/restaurant_xgjla5.png',
       alt: 'homepage of Ice Cream Bliss Ice cream shop with top side view of 5 ice cream in cups',
     },
+    tictactoe: {
+      id: 'v1769040708/tictactoe_nkjv43.png',
+      alt: 'tic tac toe board',
+    },
     footer: { id: 'v1768434280/stock-portrait3_f2achq.jpg', alt: '' },
   };
 
@@ -94,6 +98,15 @@ ${headerImageWidths[3]}px`;
     imageWidths: projectTileCloudinaryWidths,
     sizes: projectTileSizes,
     alt: CLOUDINARY_IMAGE_DATA.restaurant.alt,
+  });
+
+  populateImgSrcSet({
+    imageElement: document.getElementById('tictactoe'),
+    imageId: CLOUDINARY_IMAGE_DATA.tictactoe.id,
+    imageParams: projectTileCloudinaryParams,
+    imageWidths: projectTileCloudinaryWidths,
+    sizes: projectTileSizes,
+    alt: CLOUDINARY_IMAGE_DATA.tictactoe.alt,
   });
 
   // populate all attributes of the given img element
