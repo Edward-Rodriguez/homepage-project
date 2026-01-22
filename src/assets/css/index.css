@@ -68,18 +68,16 @@ body {
 main {
   display: grid;
   justify-items: center;
-  gap: 50px;
 }
 
 .about-me > h2,
 main > h2 {
   font-family: 'Playfair Display', serif;
-  padding: 0px 10px;
   font-size: 48px;
   font-weight: 500;
 }
 
-.description {
+main > h2 .description {
   font-family: 'Roboto', serif;
   padding: 10px;
   font-size: 24px;
@@ -98,6 +96,11 @@ main > h2 {
   align-items: center;
   justify-content: center;
   height: 28px;
+  transition: all 0.1s ease-in-out;
+}
+
+.social-links a:hover {
+  transform: scale(1.1);
 }
 
 .social-links a > img {
@@ -118,6 +121,7 @@ main > h2 {
   justify-content: center;
   gap: 10px;
   box-shadow: rgba(0, 0, 0, 0.15) 2.4px 2.4px 3.2px;
+  margin-bottom: 50px;
 }
 
 .project-header-container {

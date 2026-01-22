@@ -21,6 +21,10 @@ import './assets/css/index.css';
       id: 'v1769039988/weatherapp_ep1xzd.png',
       alt: 'weather app screenshot',
     },
+    dashboard: {
+      id: 'v1769109496/dashboard_cv5htq.png',
+      alt: 'pickleball forum dashboard',
+    },
     footer: { id: 'v1768434280/stock-portrait3_f2achq.jpg', alt: '' },
   };
 
@@ -65,9 +69,18 @@ ${headerImageWidths[3]}px`;
     imageElement: document.getElementById('todoapp'),
     imageId: CLOUDINARY_IMAGE_DATA.todoapp.id,
     imageParams: projectTileCloudinaryParams,
-    imageWidths: [350, 700],
+    imageWidths: projectTileCloudinaryWidths,
     sizes: projectTileSizes,
     alt: CLOUDINARY_IMAGE_DATA.todoapp.alt,
+  });
+
+  populateImgSrcSet({
+    imageElement: document.getElementById('dashboard'),
+    imageId: CLOUDINARY_IMAGE_DATA.dashboard.id,
+    imageParams: projectTileCloudinaryParams,
+    imageWidths: projectTileCloudinaryWidths,
+    sizes: projectTileSizes,
+    alt: CLOUDINARY_IMAGE_DATA.dashboard.alt,
   });
 
   // populate all attributes of the given img element
