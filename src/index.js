@@ -70,6 +70,14 @@ ${headerImageWidths[3]}px`;
     });
   }
 
+  populateImgSrcSet({
+    imageElement: document.getElementById('footer-portrait'),
+    imageId: CLOUDINARY_IMAGE_DATA.footer.id,
+    imageWidths: headerImageWidths,
+    sizes: headerImageSizes,
+    alt: CLOUDINARY_IMAGE_DATA.footer.alt,
+  });
+
   // populate all attributes including srcset and sizes of the given img element
   function populateImgSrcSet({
     imageElement,
