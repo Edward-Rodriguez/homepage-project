@@ -31,10 +31,10 @@ header {
   grid-template-rows: 1fr min-content;
   gap: 10px;
   justify-items: center;
+  padding: 10px;
 }
 
 body {
-  padding: 10px;
   background: linear-gradient(150deg, rgb(72, 171, 213) 30%, #ffffff 30%);
   background-repeat: no-repeat;
 }
@@ -68,10 +68,12 @@ body {
 main {
   display: grid;
   justify-items: center;
+  padding: 10px;
 }
 
 .about-me > h2,
-main > h2 {
+main > h2,
+footer > h2 {
   font-family: 'Playfair Display', serif;
   font-size: 48px;
   font-weight: 500;
@@ -148,4 +150,28 @@ main > h2 .description {
 .project-header-container,
 .project-description {
   background-color: #f8f8f8;
+}
+
+footer {
+  width: 100%;
+  background-color: rgb(72, 171, 213);
+  color: white;
+  display: grid;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+footer > h2 {
+  display: flex;
+  justify-content: center;
+}
+
+footer .social-links {
+  margin-bottom: 20px;
+}
+
+#footer-portrait {
+  margin: -20px;
+  width: 100vw;
 }
