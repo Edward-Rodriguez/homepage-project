@@ -7,10 +7,6 @@ html {
   height: 100%;
 }
 
-body {
-  min-height: 100%;
-}
-
 *,
 *::before,
 *::after {
@@ -20,18 +16,11 @@ body {
 }
 
 body {
+  min-height: 100%;
   display: grid;
   grid-template-rows: repeat(3, min-content);
   justify-items: center;
   gap: 50px;
-}
-
-header {
-  display: grid;
-  grid-template-rows: 1fr min-content;
-  gap: 10px;
-  justify-items: center;
-  padding: 10px;
 }
 
 body {
@@ -39,39 +28,55 @@ body {
   background-repeat: no-repeat;
 }
 
+.about-me {
+  display: grid;
+  gap: 10px;
+}
+
+.about-me h2 {
+  text-align: center;
+}
+
+.about-me p {
+  font-size: 1rem;
+  line-height: 1.6rem;
+}
+
 .image-container {
   position: relative;
+  /* text-align: center; */
+}
+
+.header-img-wrapper {
+  display: grid;
+  position: relative;
+  justify-content: center;
 }
 
 #header-portrait {
-  object-fit: contain;
+  display: block;
+  /* object-fit: contain; */
+  float: left;
 }
 
 #portrait-caption {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 150px + 10px);
   font-family: 'Playfair Display', serif;
-  padding: 0px 10px;
   font-size: 84px;
   font-weight: 500;
   position: absolute;
-  bottom: 0%;
-  left: 0%;
   color: rgb(255, 255, 255);
   text-shadow: 2px 2px 4px #2b2b2b;
-}
-
-.about-me {
-  display: grid;
-  grid-template-rows: repeat(3, min-content);
-  justify-items: center;
 }
 
 main {
   display: grid;
   justify-items: center;
-  padding: 10px;
 }
 
-.about-me > h2,
+.about-me h2,
 main > h2,
 footer > h2 {
   font-family: 'Playfair Display', serif;
@@ -174,4 +179,38 @@ footer .social-links {
 #footer-portrait {
   margin: -20px;
   width: 100vw;
+}
+
+@media (min-width: 501px) and (max-width: 1023px) {
+  .header-img-wrapper {
+    float: left;
+    padding: 40px;
+  }
+
+  .header-desc-wrapper {
+    width: 75%;
+    margin: 80px;
+    background-color: rgb(249, 249, 249);
+    box-shadow: rgba(0, 0, 0, 0.15) 2.4px 2.4px 3.2px;
+  }
+  .header-desc-wrapper h2 {
+    padding: 40px 0px 10px 0px;
+  }
+
+  .header-desc-wrapper p {
+    padding: 20px;
+  }
+
+  .header-desc-wrapper .social-links {
+    padding-bottom: 10px;
+  }
+
+  main {
+    grid-template-columns: repeat(2, minmax(225px, 1fr));
+    gap: 40px;
+  }
+
+  main > h2 {
+    grid-column: 1 / span 2;
+  }
 }

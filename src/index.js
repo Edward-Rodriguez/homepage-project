@@ -36,7 +36,7 @@ import './assets/css/index.css';
     footer: { id: 'v1768434280/stock-portrait3_f2achq.jpg', alt: '' },
   };
 
-  const headerImageWidths = [350, 400, 450, 500];
+  const headerImageWidths = [300, 250, 300, 500];
   const headerImageSizes = `
   (max-width: 500px) ${headerImageWidths[0]}px,
   (max-width: 800px) ${headerImageWidths[1]}px,
