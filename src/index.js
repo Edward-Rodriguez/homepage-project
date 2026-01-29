@@ -33,9 +33,11 @@ import './assets/css/index.css';
       id: 'v1769040708/tictactoe_nkjv43.png',
       alt: 'tic tac toe board',
     },
-    footer: { id: 'v1768434280/stock-portrait3_f2achq.jpg', alt: '' },
+    footer: {
+      id: 'v1769641253/stock-portrait3_f2achq_c_crop_ar_3_4_2_ophdoa.jpg',
+      alt: '',
+    },
   };
-
   const headerImageWidths = [300, 250, 300, 500];
   const headerImageSizes = `
   (max-width: 500px) ${headerImageWidths[0]}px,
