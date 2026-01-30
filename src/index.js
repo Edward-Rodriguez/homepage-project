@@ -34,16 +34,18 @@ import './assets/css/index.css';
       alt: 'tic tac toe board',
     },
     footer: {
-      id: 'v1769641253/stock-portrait3_f2achq_c_crop_ar_3_4_2_ophdoa.jpg',
+      id: 'v1768434280/stock-portrait3_f2achq.jpg',
       alt: '',
     },
   };
-  const headerImageWidths = [300, 250, 300, 500];
+
+  //v1768434280/stock-portrait3_f2achq.jpg
+  //v1769641253/stock-portrait3_f2achq_c_crop_ar_3_4_2_ophdoa.jpg
+  const headerImageWidths = [350, 300, 450];
   const headerImageSizes = `
-  (max-width: 500px) ${headerImageWidths[0]}px,
-  (max-width: 800px) ${headerImageWidths[1]}px,
-  (max-width: 1024px) ${headerImageWidths[2]}px,
-${headerImageWidths[3]}px`;
+  (max-width: 700px) ${headerImageWidths[0]}px,
+  (max-width: 1024px) ${headerImageWidths[1]}px,
+${headerImageWidths[2]}px`;
 
   populateImgSrcSet({
     imageElement: document.getElementById('header-portrait'),
